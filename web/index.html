@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaveNadi — AI Water Pollution Intelligence · Government of Maharashtra</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/web/styles.css" />
+</head>
+<body>
+  <!-- ===================== LANDING / INTRO ===================== -->
+  <div id="landing" class="landing">
+    <header class="lnav">
+      <div class="lnav-logo">🌊 SaveNadi</div>
+      <nav class="lnav-links">
+        <a href="#problem">The Crisis</a>
+        <a href="#solution">Solution</a>
+        <a href="#how">How it works</a>
+        <a href="#deploy">Deployment</a>
+      </nav>
+      <button class="lnav-cta" onclick="showLogin()">Access Dashboard →</button>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="gov-tag">GOVERNMENT OF MAHARASHTRA · MINISTRY OF ENVIRONMENT &amp; CLIMATE CHANGE</div>
+        <h1>Stop river pollution<br/><span>before it reaches the water.</span></h1>
+        <p class="hero-sub">
+          SaveNadi is an AI&nbsp;+&nbsp;IoT pollution-intelligence platform that watches Maharashtra's
+          rivers, lakes and coastline in real time — detecting illegal industrial discharge within
+          seconds, naming the polluter, and sealing court-ready evidence that can't be tampered with.
+        </p>
+        <div class="hero-cta">
+          <button class="btn-primary-lg" onclick="showLogin()">Launch Platform</button>
+          <a class="btn-ghost-lg" href="#solution">See how it works</a>
+        </div>
+        <div class="hero-mantra">सेव नदी — महाराष्ट्राच्या नद्या वाचवा · <i>Save Maharashtra's rivers, before it is too late.</i></div>
+      </div>
+    </section>
+
+    <!-- CRISIS STATS -->
+    <section id="problem" class="band">
+      <h2 class="band-title">The crisis we are solving</h2>
+      <div class="stat-grid">
+        <div class="stat"><div class="stat-v">54</div><div class="stat-l">Polluted river stretches in Maharashtra — highest in India <span>(CPCB 2025)</span></div></div>
+        <div class="stat"><div class="stat-v">3,000<small> MLD</small></div><div class="stat-l">Untreated sewage &amp; effluent entering water bodies daily <span>(MoEFCC)</span></div></div>
+        <div class="stat"><div class="stat-v">6 Cr+</div><div class="stat-l">People at risk across Maharashtra</div></div>
+        <div class="stat"><div class="stat-v">₹40,000<small> Cr</small></div><div class="stat-l">Estimated annual economic cost of water pollution</div></div>
+      </div>
+      <div class="why-grid">
+        <div class="why"><h4>🏭 Discharge by night</h4><p>Factories time illegal effluent release for 2–4&nbsp;AM, when no inspector is watching. Lab tests come back weeks later — too late.</p></div>
+        <div class="why"><h4>💰 Corruption &amp; tampering</h4><p>Manual inspections (2–4×/year per unit) are vulnerable to bribery and sample manipulation. Rivers run black while readings say "safe".</p></div>
+        <div class="why"><h4>⚖️ Evidence that fails in court</h4><p>Inspector-collected samples are easily challenged. NGT cases drag on for 10–15 years while pollution continues.</p></div>
+      </div>
+    </section>
+
+    <!-- SOLUTION — FOUR PILLARS -->
+    <section id="solution" class="band band-alt">
+      <h2 class="band-title">One platform. Four pillars.</h2>
+      <p class="band-sub">SaveNadi closes the loop from detection to enforcement — automatically, around the clock.</p>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-ic">📡</div><h3>Sense</h3>
+          <p>A network of IoT probes &amp; river buoys streams 12 parameters — pH, DO, COD, turbidity, heavy metals — every 30 seconds, day and night.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-ic">🩺</div><h3>Analyse</h3>
+          <p>AI flags anomalies within 60 seconds using threshold, statistical &amp; drift models, then forecasts downstream risk 6–24 hours ahead.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-ic">⚡</div><h3>Respond</h3>
+          <p>Automated valve isolation in ~90 seconds, drone dispatch for visual proof, and alerts routed to MPCB / CPCB / municipal bodies in 5 minutes.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-ic">📋</div><h3>Enforce</h3>
+          <p>Chemical fingerprinting names the specific polluter; immutable hash-chained logs produce CPCB/NGT-format evidence that holds up in court.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS / COMPARISON -->
+    <section id="how" class="band">
+      <h2 class="band-title">Current system vs. SaveNadi</h2>
+      <div class="compare">
+        <table>
+          <thead><tr><th>Challenge</th><th>Today (failing)</th><th>With SaveNadi</th></tr></thead>
+          <tbody>
+            <tr><td>Frequency of checks</td><td class="bad">Manual, 2–4×/year per unit</td><td class="good">Continuous, every 30 seconds</td></tr>
+            <tr><td>Nighttime dumping</td><td class="bad">Zero detection — no inspectors at 2 AM</td><td class="good">AI flags anomaly in 60 s, any hour</td></tr>
+            <tr><td>Evidence integrity</td><td class="bad">Tamperable inspector samples</td><td class="good">Immutable hash-chained sensor logs</td></tr>
+            <tr><td>Polluter attribution</td><td class="bad">Disputed in mixed effluent</td><td class="good">AI chemical fingerprint match</td></tr>
+            <tr><td>Response time</td><td class="bad">12–72 hrs to field visit</td><td class="good">Valve isolation in 90 s</td></tr>
+            <tr><td>Corruption exposure</td><td class="bad">High — human contact, bribery</td><td class="good">Zero — sensors have no price</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DEPLOYMENT -->
+    <section id="deploy" class="band band-alt">
+      <h2 class="band-title">Phased deployment across Maharashtra</h2>
+      <div class="zones">
+        <div class="zone crit"><span class="ztag">CRITICAL</span><h4>Mumbai Metropolitan Region</h4><p>Ulhas (Kalyan-Dombivli), Mithi River, Thane Creek, Patalganga — 18 buoys + 35 outfall probes + drones.</p></div>
+        <div class="zone high"><span class="ztag">HIGH</span><h4>Nashik &amp; Godavari Basin</h4><p>Godavari at Nashik, Ambad &amp; Ojhar MIDC, Darna river — 10 buoys + 20 outfall probes.</p></div>
+        <div class="zone high"><span class="ztag">HIGH</span><h4>Pune &amp; Bhima Basin</h4><p>Mula-Mutha, Pimpri-Chinchwad MIDC, Indrayani, Bhima — 12 buoys + 25 outfall probes + drone.</p></div>
+        <div class="zone med"><span class="ztag">MEDIUM</span><h4>Konkan Coast &amp; Raigad</h4><p>Mahad (Savitri), Roha (Kundlika), Ratnagiri, Arabian Sea — 8 buoys + 15 probes + satellite.</p></div>
+      </div>
+      <div class="cta-final">
+        <h3>Ready to see it live?</h3>
+        <p>Explore the working platform — live sensor feed, AI alerts, polluter attribution and court-ready evidence.</p>
+        <button class="btn-primary-lg" onclick="showLogin()">Access the Dashboard</button>
+      </div>
+    </section>
+
+    <footer class="lfoot">
+      <div>Proposed by <b>Bhupesh Daheria</b> — Managing Trustee, Aegis Knowledge Trust · CEO, Aegis School of Data Science &amp; AI</div>
+      <div class="muted">Bharat AI Innovation Expo &amp; Conference 2026 · For Ministry Review · Prototype system</div>
+    </footer>
+  </div>
+
+  <!-- ===================== LOGIN ===================== -->
+  <div id="login" class="login-screen hidden">
+    <button class="login-back" onclick="showLanding()">← Back to overview</button>
+    <div class="login-card">
+      <div class="brand">
+        <span class="brand-mark">🌊 SaveNadi</span>
+        <span class="brand-sub">सेव नदी — महाराष्ट्राच्या नद्या वाचवा</span>
+      </div>
+      <p class="login-tag">AI-Powered Industrial Pollution Monitoring<br/>Government of Maharashtra · Ministry of Environment &amp; Climate Change</p>
+      <form id="login-form">
+        <input id="username" placeholder="Username" autocomplete="username" required />
+        <input id="password" type="password" placeholder="Password" autocomplete="current-password" required />
+        <button type="submit">Sign in</button>
+        <div id="login-error" class="login-error"></div>
+      </form>
+      <div class="demo-creds">
+        Demo logins — <b>admin</b>/savenadi123 · <b>mpcb</b>/mpcb123 · <b>cpcb</b>/cpcb123 · <b>viewer</b>/viewer123
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== APP ===================== -->
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <div class="logo">🌊 SaveNadi <span class="logo-sub">Pollution Intelligence</span></div>
+      <nav class="tabs">
+        <button class="tab active" data-tab="dashboard">Dashboard</button>
+        <button class="tab" data-tab="fleet">Fleet</button>
+        <button class="tab" data-tab="alerts">Alerts <span id="alert-badge" class="badge"></span></button>
+        <button class="tab" data-tab="evidence">Evidence</button>
+        <button class="tab" data-tab="reports">Reports</button>
+        <button class="tab" data-tab="audit">Audit</button>
+      </nav>
+      <div class="user-box">
+        <span id="ws-dot" class="ws-dot" title="Live feed"></span>
+        <span id="user-info"></span>
+        <button id="logout" class="ghost">Logout</button>
+      </div>
+    </header>
+
+    <!-- DASHBOARD TAB -->
+    <section id="tab-dashboard" class="tab-pane active">
+      <div class="kpi-row" id="kpis"></div>
+      <div class="grid-2">
+        <div class="card map-card">
+          <div class="card-head">Maharashtra Deployment — Live Site Status</div>
+          <div id="map"></div>
+          <div class="legend">
+            <span><i class="dot ok"></i>Normal</span>
+            <span><i class="dot warning"></i>Warning</span>
+            <span><i class="dot violation"></i>Violation</span>
+            <span><i class="dot severe"></i>Severe</span>
+          </div>
+        </div>
+        <div class="card feed-card">
+          <div class="card-head">Live Event Feed <span class="muted">(real-time)</span></div>
+          <div id="feed" class="feed"></div>
+        </div>
+      </div>
+      <div class="card" id="site-detail-card" style="display:none">
+        <div class="card-head">
+          <span id="sd-title">Site Detail</span>
+          <select id="sd-param"></select>
+          <button class="ghost" onclick="closeSiteDetail()">✕</button>
+        </div>
+        <canvas id="sd-chart" height="90"></canvas>
+        <div id="sd-anoms" class="mini-list"></div>
+      </div>
+    </section>
+
+    <!-- FLEET TAB -->
+    <section id="tab-fleet" class="tab-pane">
+      <div class="kpi-row" id="fleet-kpis"></div>
+      <div class="card">
+        <div class="card-head">IoT Device Fleet — Connectivity &amp; Health
+          <button class="ghost" onclick="loadFleet()">↻ Refresh</button>
+        </div>
+        <table class="data-table" id="fleet-table">
+          <thead><tr><th>Status</th><th>Device ID</th><th>Site</th><th>Hardware</th><th>Uplink</th><th>Signal</th><th>Battery</th><th>Msgs</th><th>Last seen</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ALERTS TAB -->
+    <section id="tab-alerts" class="tab-pane">
+      <div class="card">
+        <div class="card-head">Pollution Alerts
+          <select id="alert-filter">
+            <option value="">All</option>
+            <option value="open">Open</option>
+            <option value="ack">Acknowledged</option>
+            <option value="resolved">Resolved</option>
+          </select>
+        </div>
+        <div id="alerts-list"></div>
+      </div>
+    </section>
+
+    <!-- EVIDENCE TAB -->
+    <section id="tab-evidence" class="tab-pane">
+      <div class="card">
+        <div class="card-head">Court-Ready Evidence Packages</div>
+        <table class="data-table" id="evidence-table">
+          <thead><tr><th>Ref</th><th>Time (UTC)</th><th>Site</th><th>Severity</th><th>Suspect Industry</th><th>SHA-256</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- REPORTS TAB -->
+    <section id="tab-reports" class="tab-pane">
+      <div class="card">
+        <div class="card-head">MPCB Monthly Progress Report (MPR)
+          <input type="month" id="mpr-month" />
+          <button class="btn primary" onclick="loadMpr()">Generate</button>
+          <button class="btn" onclick="downloadMpr()">⬇ PDF</button>
+        </div>
+        <p class="muted">Auto-assembled from the continuous monitoring record — replaces the manual report MPCB files with the Jal Shakti Ministry / CPCB / NGT.</p>
+        <div id="mpr-content"></div>
+      </div>
+    </section>
+
+    <!-- AUDIT TAB -->
+    <section id="tab-audit" class="tab-pane">
+      <div class="card">
+        <div class="card-head">Immutable Audit Chain</div>
+        <p class="muted">Every reading, anomaly, alert and evidence seal is linked in a SHA-256 hash chain. Verification re-walks the chain and reports any tampering.</p>
+        <button id="verify-btn">Verify integrity now</button>
+        <div id="verify-result" class="verify-result"></div>
+      </div>
+    </section>
+
+    <!-- EVIDENCE MODAL -->
+    <div id="modal" class="modal hidden">
+      <div class="modal-body">
+        <div class="card-head"><span id="modal-title">Evidence</span><button class="ghost" onclick="closeModal()">✕</button></div>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="/web/app.js"></script>
+</body>
+</html>
